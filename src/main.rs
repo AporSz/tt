@@ -29,12 +29,12 @@ fn prime(n: i32, d: i32) -> bool {
     return prime(n, d+2)
 }
 
-fn reverse(n: i32, pow: i32) -> i32 {
+fn reverse(n: i32, r: i32) -> i32 {
     if n == 0 {
-        return n;
+        return r;
     }
 
-    return reverse(n/10, pow * 10) + (n % 10) * pow;
+    return reverse(n/10, r * 10 + n % 10);
 }
 
 fn main() {
@@ -54,5 +54,5 @@ fn main() {
     };
 
     // println!("The number {} is a prime: {}", n, prime(n, 2));
-    println!("The number {} is a prime: {}", n, reverse(n, 1));
+    println!("The number {} is a prime: {}", n, reverse(n, 0));
 }
