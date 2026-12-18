@@ -3,30 +3,29 @@ extern crate rand;
 use std::io;
 
 fn prime(n: i32, d: i32) -> bool {
-    if n <= 1 {
-        return false
+    if n <= 1 {        return false;
     }
 
     if n % 2 == 0 {
         if n == 2 {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     if n % d == 0 {
-        return false
+        return false;
     }
 
-    if d*d >= n {
-        return true
+    if d * d >= n {
+        return true;
     }
 
     if d == 2 {
-        return prime(n, d+1)
+        return prime(n, d + 1);
     }
 
-    return prime(n, d+2)
+    return prime(n, d + 2);
 }
 
 fn reverse(n: i32, r: i32) -> i32 {
@@ -34,7 +33,7 @@ fn reverse(n: i32, r: i32) -> i32 {
         return r;
     }
 
-    return reverse(n/10, r * 10 + n % 10);
+    return reverse(n / 10, r * 10 + n % 10);
 }
 
 fn main() {
@@ -42,8 +41,7 @@ fn main() {
 
     println!("Input a number to test: ");
 
-    io::stdin().read_line(&mut n)
-        .expect("Something went wrong");
+    io::stdin().read_line(&mut n).expect("Something went wrong");
 
     let n: i32 = match n.trim().parse() {
         Ok(num) => num,
