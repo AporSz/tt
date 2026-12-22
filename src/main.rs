@@ -1,56 +1,24 @@
-extern crate rand;
-
-use std::io;
-
-fn prime(n: i32, d: i32) -> bool {
-    if n <= 1 {        return false;
-    }
-
-    if n % 2 == 0 {
-        if n == 2 {
-            return true;
-        }
-        return false;
-    }
-
-    if n % d == 0 {
-        return false;
-    }
-
-    if d * d >= n {
-        return true;
-    }
-
-    if d == 2 {
-        return prime(n, d + 1);
-    }
-
-    return prime(n, d + 2);
+#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32
 }
 
-fn reverse(n: i32, r: i32) -> i32 {
-    if n == 0 {
-        return r;
+impl Rectangle {
+    fn area(&self) -> u32 {
+        self.width * self.height
     }
 
-    return reverse(n / 10, r * 10 + n % 10);
+    fn can_hold(&self, other: &Rectangle) -> bool {
+        self.width >= other.width && self.height >= other.height
+    }
 }
 
 fn main() {
-    let mut n = String::new();
+    let rectangle1 = Rectangle { width: 30, height: 50 };
+    let rectangle2 = Rectangle { width: 10, height: 40 };
+    let rectangle3 = Rectangle { width: 60, height: 45 };
 
-    println!("Input a number to test: ");
 
-    io::stdin().read_line(&mut n).expect("Something went wrong");
-
-    let n: i32 = match n.trim().parse() {
-        Ok(num) => num,
-        Err(_thing) => {
-            println!("{}", _thing);
-            return;
-        }
-    };
-
-    // println!("The number {} is a prime: {}", n, prime(n, 2));
-    println!("The number {} is a prime: {}", n, reverse(n, 0));
+    println!("The area:   {}", rectangle1.area());
 }
