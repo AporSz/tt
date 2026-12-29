@@ -1,71 +1,38 @@
-// Challenge 1 (From Hashmaps section of the book):
+// Challenge 3 (From Hashmaps section of the book):
 
-// Given a list of integers, use a vector and return the mean (average), median (when sorted, the value in the middle position),
-// and mode (the value that occurs most often; a hash map will be helpful here) of the list.
+// Using a hash map and vectors, create a text interface to allow a user to add employee names to a department in a company.
+// For example, “Add Sally to Engineering” or “Add Amir to Sales.” Then let the user retrieve a list of all people in a department
+// or all people in the company by department, sorted alphabetically.
 
 use std::collections::HashMap;
 
+fn printMenu() {
+    let mut menu = String::new();
+    menu.push_str("Select what option would you like to choose:\n");
+    menu.push_str("1. Add a new employee to a department\n");
+    menu.push_str("2. View the list of people working in a department\n");
+    menu.push_str("3. View all people in the company, organized by department");
+    menu.push_str("Press anything else to exit the program!\n");
 
-// apparently you can't use f64::from(x) where x is a usize variable
-// i came up with 2 solutions:
-// - convert the length of the vector (which returns usize) with the *as* operator (unsafe and could result in errors)
-// - count the length of the vector manually and convert i32 to f64 which is safer
-// considering rust is built for safety i will go with the counting done by me to prioritize safety
-fn mean(v: &Vec<i32>) -> f64 {
-    let mut sum = 0;
-    let mut length = 0;
-
-    for i in v {
-        sum += i;
-        length += 1;
-    }
-
-    // return f64::from(sum) / v.len() as f64;
-
-    return f64::from(sum) / f64::from(length);
+    println!("{}", menu);
 }
 
-fn median(v: &Vec<i32>) -> i32 {
-    let mut vector: Vec<i32> = v.clone();
-    vector.sort();
-
-    let median_position = vector.len() / 2;
-    match vector.get(median_position) {
+// by adding to a non existing department, we create the department. this wasn't specified by the requirement before so i take creative liberties :)
+fn addToDepartment(person: &String, department: &String, company: &mut HashMap<&String, Vec<&String>>) {
+    match company.get(department) {
         None => {
-            println!("Something went wrong");
-            -1
+            let mut people = Vec::new();
+            people.push(person);
+            company.insert(department, people);
+        },
+        Some(dep) => {
+            dep.push(person);
         }
-        Some(i) => *i
     }
 }
 
-fn mode (v: &Vec<i32>) -> i32 {
+fn main () {
     let mut map = HashMap::new();
 
-    for i in v {
-        match map.get(i) {
-            None => map.insert(i, 1),
-            Some(v) => map.insert(i, v + 1)
-        };
-    }
 
-    let mut mode = 0;
-    let mut max_occurence = 0;
-
-    for (i, occurence) in &map {
-        if *occurence > max_occurence {
-            max_occurence = *occurence;
-            mode = **i;
-        }
-    }
-
-    return mode;
-}
-
-fn main() {
-    let v = vec![3, 8, 4, 8, 5];
-
-    println!("The mean is: {}", mean(&v));
-    println!("The median is: {}", median(&v));
-    println!("The mode is: {}", mode(&v));
 }
